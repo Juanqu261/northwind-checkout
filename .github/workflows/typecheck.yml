@@ -1,0 +1,10 @@
+name: typecheck
+on: [pull_request, push]
+jobs:
+  tsc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npx --yes -p typescript@5.9.3 tsc -p .
